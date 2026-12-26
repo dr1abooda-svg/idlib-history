@@ -274,7 +274,7 @@ function enableDraft() {
   const target = form.elements.target;
   let destination='';
   try { destination=decodeURIComponent(location.hash.slice(1)); } catch { /* leave blank */ }
-  if (/^(?:study-[a-z0-9-]+|questions|documents)\.html#[a-z0-9-]+$/.test(destination)) target.value=new URL(destination,location.href).href;
+  if (/^(?:study-[a-z0-9-]+|family-research-[a-z0-9-]+|questions|documents)\.html#[a-z0-9-]+$/.test(destination)) target.value=new URL(destination,location.href).href;
   const activeTarget = target.value;
   const text = one('[data-draft-text]');
   const hint = ()=>one('[data-draft-hint]').textContent=hints[form.elements.type.value];
