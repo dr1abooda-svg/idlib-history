@@ -71,6 +71,9 @@ https://dr1abooda-svg.github.io/idlib-history/study-ismail-telmens-council.html
 https://dr1abooda-svg.github.io/idlib-history/study-mallim-names-ghazzi.html
 https://dr1abooda-svg.github.io/idlib-history/study-dayikh-soapworks-name.html
 https://dr1abooda-svg.github.io/idlib-history/study-juha-ghazzi-names.html
+https://dr1abooda-svg.github.io/idlib-history/study-asfari-municipal-representation.html
+https://dr1abooda-svg.github.io/idlib-history/study-jawhari-branch-and-iftah.html
+https://dr1abooda-svg.github.io/idlib-history/study-idlib-ghazzi-hamidan-dwayder.html
 https://dr1abooda-svg.github.io/idlib-history/source-burckhardt.html
 https://dr1abooda-svg.github.io/idlib-history/source-mushlih.html
 https://dr1abooda-svg.github.io/idlib-history/source-ghazzi.html
@@ -125,9 +128,15 @@ https://dr1abooda-svg.github.io/idlib-history/source-iwpr-hazaa-byline.html
 https://dr1abooda-svg.github.io/idlib-history/source-aawsat-hazaa-byline.html
 https://dr1abooda-svg.github.io/idlib-history/source-memory-telmens-decision.html
 https://dr1abooda-svg.github.io/idlib-history/source-memory-ismail-index.html
+https://dr1abooda-svg.github.io/idlib-history/source-telmens-appointment-2025.html
+https://dr1abooda-svg.github.io/idlib-history/source-jundi-kafr-nabl.html
 https://dr1abooda-svg.github.io/idlib-history/source-jundi-telmens.html
 https://dr1abooda-svg.github.io/idlib-history/source-ghazzi-families-following.html
 https://dr1abooda-svg.github.io/idlib-history/source-idlib-industry-notes.html
+https://dr1abooda-svg.github.io/idlib-history/source-ghazzi-idlib-family-register.html
+https://dr1abooda-svg.github.io/idlib-history/source-jundi-jawhari-branch.html
+https://dr1abooda-svg.github.io/idlib-history/source-official-idlib-election-1932.html
+https://dr1abooda-svg.github.io/idlib-history/source-official-idlib-election-1936.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-ayyashi.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-kiyali.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-martini.html
@@ -136,5 +145,9 @@ https://dr1abooda-svg.github.io/idlib-history/family-al-mallim.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-dayikh.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-zuhrawi.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-juha.html
+https://dr1abooda-svg.github.io/idlib-history/family-al-asfari.html
+https://dr1abooda-svg.github.io/idlib-history/family-al-jawhari.html
+https://dr1abooda-svg.github.io/idlib-history/family-al-hamidan.html
+https://dr1abooda-svg.github.io/idlib-history/family-al-dwayder.html
 https://dr1abooda-svg.github.io/idlib-history/family-research-al-hazaa.html
 https://dr1abooda-svg.github.io/idlib-history/family-research-al-ismail.html
