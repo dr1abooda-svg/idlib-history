@@ -262,6 +262,11 @@ https://dr1abooda-svg.github.io/idlib-history/study-telmens-zalaneh-water-statio
 https://dr1abooda-svg.github.io/idlib-history/study-hazaa-bassam-name-and-place-2012.html
 https://dr1abooda-svg.github.io/idlib-history/study-idlib-return-conditions-two-frameworks-2026.html
 https://dr1abooda-svg.github.io/idlib-history/study-quniya-return-and-property-2026.html
+https://dr1abooda-svg.github.io/idlib-history/study-hazaa-kafr-nabl-early-byline.html
+https://dr1abooda-svg.github.io/idlib-history/study-kafr-nabl-bread-supply-2013.html
+https://dr1abooda-svg.github.io/idlib-history/study-ismail-telmens-sanitation-circular-2019.html
+https://dr1abooda-svg.github.io/idlib-history/study-maarra-ajil-line-and-market-waqf.html
+https://dr1abooda-svg.github.io/idlib-history/study-maarra-ajil-waqf-petition-1194.html
 https://dr1abooda-svg.github.io/idlib-history/source-geonames-idlib-centres.html
 https://dr1abooda-svg.github.io/idlib-history/source-osm-idlib-great-mosque-plan.html
 https://dr1abooda-svg.github.io/idlib-history/source-burckhardt.html
@@ -501,6 +506,14 @@ https://dr1abooda-svg.github.io/idlib-history/source-idlib-industrial-road-jamah
 https://dr1abooda-svg.github.io/idlib-history/source-idlib-street-network-indicator.html
 https://dr1abooda-svg.github.io/idlib-history/source-idlib-governorate-profile-ocha.html
 https://dr1abooda-svg.github.io/idlib-history/source-idlib-return-conditions-iom.html
+https://dr1abooda-svg.github.io/idlib-history/source-hazaa-kafr-nabl-bread-ar-2013.html
+https://dr1abooda-svg.github.io/idlib-history/source-hazaa-kafr-nabl-bread-en-2013.html
+https://dr1abooda-svg.github.io/idlib-history/source-hazaa-kafr-nabl-byline-march-2014.html
+https://dr1abooda-svg.github.io/idlib-history/source-kafr-nabl-bakery-opening-orient-2013.html
+https://dr1abooda-svg.github.io/idlib-history/source-telmens-sanitation-circular-2019.html
+https://dr1abooda-svg.github.io/idlib-history/source-jundi-ajil-family-maarra.html
+https://dr1abooda-svg.github.io/idlib-history/source-jundi-ajil-waqf-maarra.html
+https://dr1abooda-svg.github.io/idlib-history/source-jundi-hazarin-village-table.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-ayyashi.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-kiyali.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-martini.html
@@ -530,5 +543,6 @@ https://dr1abooda-svg.github.io/idlib-history/family-al-abd-al-fattah-idlib.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-kabbad-idlib.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-hakim-idlib.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-ziyada-idlib.html
+https://dr1abooda-svg.github.io/idlib-history/family-banu-al-ajil-maarra.html
 https://dr1abooda-svg.github.io/idlib-history/family-research-al-hazaa.html
 https://dr1abooda-svg.github.io/idlib-history/family-research-al-ismail.html
