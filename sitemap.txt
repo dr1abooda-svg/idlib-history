@@ -4,6 +4,7 @@ https://dr1abooda-svg.github.io/idlib-history/sources.html
 https://dr1abooda-svg.github.io/idlib-history/atlas.html
 https://dr1abooda-svg.github.io/idlib-history/maps-compare.html
 https://dr1abooda-svg.github.io/idlib-history/families.html
+https://dr1abooda-svg.github.io/idlib-history/family-register.html
 https://dr1abooda-svg.github.io/idlib-history/documents.html
 https://dr1abooda-svg.github.io/idlib-history/questions.html
 https://dr1abooda-svg.github.io/idlib-history/memory.html
@@ -261,6 +262,8 @@ https://dr1abooda-svg.github.io/idlib-history/study-telmens-zalaneh-water-statio
 https://dr1abooda-svg.github.io/idlib-history/study-hazaa-bassam-name-and-place-2012.html
 https://dr1abooda-svg.github.io/idlib-history/study-idlib-return-conditions-two-frameworks-2026.html
 https://dr1abooda-svg.github.io/idlib-history/study-quniya-return-and-property-2026.html
+https://dr1abooda-svg.github.io/idlib-history/source-geonames-idlib-centres.html
+https://dr1abooda-svg.github.io/idlib-history/source-osm-idlib-great-mosque-plan.html
 https://dr1abooda-svg.github.io/idlib-history/source-burckhardt.html
 https://dr1abooda-svg.github.io/idlib-history/source-mushlih.html
 https://dr1abooda-svg.github.io/idlib-history/source-ghazzi.html

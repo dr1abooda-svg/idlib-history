@@ -56,6 +56,7 @@ function store(key, value, session = false) {
 }
 
 const searchKey = 'idlib.search-return.v1';
+const atlasKey = 'idlib.atlas-return.v2';
 const savedKey = 'idlib.saved.v1';
 
 function enableSearch() {
@@ -115,9 +116,15 @@ function enableSearch() {
 }
 
 function enableReturn() {
-  const previous = stored(searchKey,null,true);
-  if (/^search\.html(?:\?|$)/.test(previous?.path ?? '')) {
-    all('[data-return]').forEach(a=>{ a.href=previous.path; a.textContent='ارجع إلى نتائج البحث'; });
+  const previousSearch = stored(searchKey,null,true);
+  const previousAtlas = stored(atlasKey,null,true);
+  const setReturn = (selector,path)=>all(selector).forEach(anchor=>{
+    anchor.href=path;
+    anchor.hidden=false;
+  });
+  if (/^search\.html(?:\?|$)/.test(previousSearch?.path ?? '')) setReturn('[data-return]',previousSearch.path);
+  if (!one('[data-atlas]') && /^atlas\.html(?:[?#]|$)/.test(previousAtlas?.path ?? '')) {
+    setReturn('[data-atlas-return]',previousAtlas.path);
   }
 }
 
@@ -126,10 +133,15 @@ function enableAtlas() {
   if (!form) return;
   const events = all('[data-event]');
   const places = all('[data-place-card]');
-  const layerPoints = all('.mark[data-layer]');
+  const layerPoints = all('[data-atlas-mark]');
   const plot = one('.plot');
   const status = one('[data-atlas-count]');
   const view = one('.atlas-viewport');
+  const timeline = one('.timeline');
+  const noPoints = one('[data-atlas-no-points]');
+  const undatedSection = one('#undated-events');
+  const undatedEvents = all('[data-event]',undatedSection);
+  const atlasPath = ()=>'atlas.html'+location.search+location.hash;
 
   function update() {
     const params = formParams(form);
@@ -144,20 +156,26 @@ function enableAtlas() {
     const allowed = new Set();
     for (const card of places) {
       const id = card.dataset.placeCard;
-      card.hidden = Boolean((activeLayer && card.dataset.layer !== activeLayer) || (activePlace && id !== activePlace));
+      const layerMatches = !activeLayer || card.dataset.layer===activeLayer || card.dataset.themes.split(' ').includes(activeLayer);
+      card.hidden = !layerMatches || Boolean(activePlace && id!==activePlace);
       if (!card.hidden) allowed.add(id);
     }
     for (const dot of layerPoints) {
-      dot.hidden = !allowed.has(dot.getAttribute('href').slice(1));
+      dot.hidden = !allowed.has(dot.dataset.atlasMark);
     }
+    noPoints.hidden = layerPoints.some(dot=>!dot.hidden);
     let count = 0;
+    let undatedCount = 0;
     for (const event of events) {
       const data = event.dataset;
       const locationMatches = (!activeLayer && !activePlace) || data.place.split(' ').some(p=>allowed.has(p));
-      event.hidden = !locationMatches || Number(data.start) > until || Number(data.end) < from;
-      if (!event.hidden) count++;
+      const dated = data.start!=='';
+      event.hidden = !locationMatches || (dated && (Number(data.start)>until || Number(data.end)<from));
+      if (!event.hidden && dated) count++;
+      if (!event.hidden && !dated) undatedCount++;
     }
-    status.textContent = 'المواضع المطابقة '+number(allowed.size)+' · الأحداث المطابقة '+number(count);
+    undatedSection.hidden = !undatedEvents.some(event=>!event.hidden);
+    status.textContent = 'المواضع المطابقة '+number(allowed.size)+' · الأحداث المؤرّخة '+number(count)+' · أخبار بلا تاريخ محدّد '+number(undatedCount);
     params.set('zoom', String(level));
     setUrl(params);
   }
@@ -166,13 +184,23 @@ function enableAtlas() {
   const zoom = ()=>plot.style.setProperty('--zoom',String(level));
   syncForm(form);
   zoom();
-  const previous = stored('idlib.atlas-pan.v1',null,true);
-  if (previous?.view === location.search) {
+  update();
+  const previous = stored(atlasKey,null,true);
+  if (previous?.path===atlasPath()) requestAnimationFrame(()=>{
     view.scrollLeft=previous.left;
     view.scrollTop=previous.top;
-  }
-  update();
-  view.addEventListener('scroll',()=>store('idlib.atlas-pan.v1',{view:location.search,left:view.scrollLeft,top:view.scrollTop},true),{passive:true});
+    timeline.scrollTop=previous.timeline ?? 0;
+    scrollTo(0,previous.scroll);
+  });
+  one('main').addEventListener('click',event=>{
+    const link = event.target.closest('a');
+    if (!link) return;
+    const destination = new URL(link.href,location.href);
+    const record = /\/(?:study-[a-z0-9-]+|source-[a-z0-9-]+|documents|maps-compare)\.html$/.test(destination.pathname);
+    if (destination.origin===location.origin && record) {
+      store(atlasKey,{path:atlasPath(),left:view.scrollLeft,top:view.scrollTop,timeline:timeline.scrollTop,scroll:scrollY},true);
+    }
+  });
   form.addEventListener('submit',(event)=>{ event.preventDefault(); update(); });
   all('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{
     level=Math.max(1,Math.min(2,level+Number(button.dataset.zoom)*.25));

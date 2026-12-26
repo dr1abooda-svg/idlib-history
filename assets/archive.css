@@ -102,6 +102,16 @@ button:hover, .button:hover { background: var(--dark); color: white; }
 .references { background: #e9eee5; padding: .6rem 1rem; }
 .references summary { cursor: pointer; font-weight: 700; }
 .references small { display: block; }
+.return-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.return-links:has(a:not([hidden])) { margin-block: .35rem .85rem; }
+.table-wrap small, .kinship small { display: block; }
+.kinship { margin: .75rem 0 1.5rem; }
+.kinship ul { margin: 0; padding: 0; list-style: none; }
+.kinship li { padding: .8rem 0; border-block-end: 1px solid var(--rule); }
+.kinship-pair { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; }
+.kinship-pair > a { display: grid; place-items: center; text-align: center; padding: .45rem; background: #e9eee5; border: 1px solid #a5b6a2; line-height: 1.65; }
+.kinship-pair > span { display: grid; place-items: center; text-align: center; padding: .35rem; border-block-end: 1px solid #8fa18d; line-height: 1.55; font-size: .85rem; }
+.kinship li p { margin: .4rem 0 0; }
 .references ul { margin-block: .4rem; padding-inline-start: 1.1rem; }
 .paragraph-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; font-size: .88rem; }
 .facts { display: grid; grid-template-columns: minmax(6rem,10rem) minmax(0,1fr); gap: 0 1rem; }
@@ -110,13 +120,18 @@ button:hover, .button:hover { background: var(--dark); color: white; }
 .facts dd { overflow-wrap: anywhere; }
 .filter-row { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .8rem; padding-block: .8rem; margin-block-end: .4rem; }
 .filter-row > label:not(.check) { flex: 1 1 8rem; }
-.atlas-side { display: grid; grid-template-columns: minmax(0,1.25fr) 1fr; gap: 1.7rem; margin-block: 1rem 2rem; }
+.atlas-side { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); align-items: start; gap: 1.7rem; margin-block: 1rem 2rem; }
+.timeline { max-block-size: 27rem; overflow: auto; padding-inline-end: .6rem; scrollbar-gutter: stable; }
 .atlas-toolbar { display: flex; align-items: center; justify-content: space-between; padding: .5rem; background: #e6ece0; border: 1px solid var(--rule); }
-.atlas-viewport { background: #f1f4eb; position: relative; overflow: auto; min-block-size: 22rem; border: 1px solid var(--rule); }
+.atlas-viewport { background: #f1f4eb; position: relative; overflow: auto; block-size: 22rem; border: 1px solid var(--rule); }
 .plot { position: relative; min-block-size: 22rem; min-inline-size: 18rem; inline-size: calc(var(--zoom, 1) * 100%); block-size: calc(var(--zoom, 1) * 22rem); margin-inline: auto; background-image: linear-gradient(to right,#76917747 1px,transparent 1px),linear-gradient(to bottom,#76917747 1px,transparent 1px); background-size: 14% 18%; }
 .north { position: absolute; inset-block-start: .8rem; inset-inline-start: 1rem; color: var(--muted); }
-.mark { position: absolute; top: var(--y); left: var(--x); display: grid; place-items: center; background: var(--dark); color: white; min-inline-size: 1rem; min-block-size: 1rem; border: 2px solid white; border-radius: 50%; text-decoration: none; }
-.mark span { position: absolute; inset-block-start: 130%; white-space: nowrap; color: var(--dark); background: var(--surface); padding-inline: .3rem; border-radius: .15rem; }
+.mark { position: absolute; top: var(--y); left: var(--x); transform: translate(-50%,-50%); display: grid; place-items: center; color: var(--dark); text-decoration: none; }
+.mark.area { inline-size: 2.27%; block-size: 1.96%; background: #65945a61; border: 1px solid #54794d; }
+.mark.point { inline-size: .9rem; block-size: .9rem; border-radius: 50%; background: var(--dark); border: 2px solid white; z-index: 1; }
+.mark span { position: absolute; inset-block-start: calc(100% + .22rem); white-space: nowrap; line-height: 1.45; font-size: .85rem; color: var(--dark); background: var(--surface); padding-inline: .3rem; border-radius: .15rem; }
+.mark.point span { inset-block-start: auto; inset-block-end: calc(100% + .22rem); }
+.mark:hover span, .mark:focus-visible span { text-decoration: underline; }
 .event { padding-inline-start: .8rem; border-inline-start: 2px solid #8fa18d; }
 .draft > label { display: block; margin-block-end: .9rem; }
 .draft .draft-fields { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
