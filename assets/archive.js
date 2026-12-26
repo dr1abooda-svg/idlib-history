@@ -78,15 +78,16 @@ function enableSearch() {
     const accepted = [];
     for (const row of rows) {
       const {element, title, variants, explicit, context} = row;
-      const {kind,period,axis,place} = element.dataset;
+      const {kind,period,axis,place,trade} = element.dataset;
       const passes = [['kind',kind],['period',period],['axis',axis]]
         .every(([key,value]) => !data.has(key) || data.get(key) === value);
-      const places = place.split(' ');
+      const matchesPlace = !data.has('place') || place.split(' ').includes(data.get('place'));
+      const matchesTrade = !data.has('trade') || trade.split(' ').includes(data.get('trade'));
       const found = [
         [title, 'في العنوان', 5], [variants, 'في صيغ الاسم المفهرسة', 3],
         [explicit, 'في المتن أو وصف الشاهد', 4], [context, 'بصلة مع الموضع', 1],
       ].filter(([value]) => q && matches(value)).sort((a,b)=>b[2]-a[2])[0];
-      element.hidden = !passes || (data.has('place') && !places.includes(data.get('place'))) || (q && !found);
+      element.hidden = !passes || !matchesPlace || !matchesTrade || (q && !found);
       if (!element.hidden) {
         const label = found?.[1] ?? '';
         one('[data-match]',element).textContent = label ? ' · '+label : '';
