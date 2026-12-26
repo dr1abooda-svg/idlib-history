@@ -80,6 +80,9 @@ button:hover, .button:hover { background: var(--dark); color: white; }
 .entry h2 { font-size: 1.85rem; }
 .entry a { text-decoration-color: #879889; }
 .research-row, .memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.map-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.map-pair figure { margin: 0; padding: 1rem; background: var(--surface); border: 1px solid var(--rule); }
+.map-pair figure img { width: 100%; height: min(58vh, 31rem); object-fit: contain; background: #e9eee5; }
 .links { list-style: none; margin: .5rem 0 1rem; padding: 0; }
 .links:empty { display: none; }
 .links li { margin-block: .3rem; }
@@ -135,7 +138,7 @@ td:first-child { font-weight: 700; }
   .hero-inner, .article-layout { gap: 1.3rem; }
 }
 @media (max-width: 38rem) {
-  .hero-inner, .entry-grid, .research-row, .article-layout, .atlas-side, .memory-grid, .footer-inner { grid-template-columns: minmax(0,1fr); }
+  .hero-inner, .entry-grid, .research-row, .article-layout, .atlas-side, .memory-grid, .map-pair, .footer-inner { grid-template-columns: minmax(0,1fr); }
   .witness { display: grid; justify-items: start; }
   .article-layout aside { border-inline-start: 0; padding-inline-start: 0; }
   .hero .photo img { aspect-ratio: 1.85; }
