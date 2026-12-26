@@ -156,7 +156,7 @@ function enableAtlas() {
       event.hidden = !locationMatches || Number(data.start) > until || Number(data.end) < from;
       if (!event.hidden) count++;
     }
-    status.textContent = count ? number(count)+' أحداث ضمن الاختيار' : 'لا أحداث في هذا الاختيار.';
+    status.textContent = 'المواضع المطابقة '+number(allowed.size)+' · الأحداث المطابقة '+number(count);
     params.set('zoom', String(level));
     setUrl(params);
   }
