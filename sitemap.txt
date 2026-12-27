@@ -653,6 +653,10 @@ https://dr1abooda-svg.github.io/idlib-history/study-idlib-pharmacy-member-roster
 https://dr1abooda-svg.github.io/idlib-history/study-naasan-hazaa-al-qaddur-qminas-two-march-2012-prints.html
 https://dr1abooda-svg.github.io/idlib-history/study-rajab-nayef-al-damour-in-kafr-nabl-march-2012-sources.html
 https://dr1abooda-svg.github.io/idlib-history/study-qminas-neolithic-harvesting-and-two-occupation-levels.html
+https://dr1abooda-svg.github.io/idlib-history/study-adib-al-ahdali-lineage-and-shughr-records.html
+https://dr1abooda-svg.github.io/idlib-history/study-adib-al-ahdali-schooling-and-jisr-muftiship.html
+https://dr1abooda-svg.github.io/idlib-history/study-al-bara-latta-family-and-secondary-school.html
+https://dr1abooda-svg.github.io/idlib-history/study-ismail-nour-al-din-makhateer-reception-2025-2026.html
 https://dr1abooda-svg.github.io/idlib-history/source-geonames-idlib-centres.html
 https://dr1abooda-svg.github.io/idlib-history/source-osm-idlib-great-mosque-plan.html
 https://dr1abooda-svg.github.io/idlib-history/source-burckhardt.html
@@ -1571,6 +1575,7 @@ https://dr1abooda-svg.github.io/idlib-history/source-td397-bekfalun-539-transcri
 https://dr1abooda-svg.github.io/idlib-history/source-td397-bekfalun-539-facsimile.html
 https://dr1abooda-svg.github.io/idlib-history/source-td397-bekfalun-farms-729-734-transcript.html
 https://dr1abooda-svg.github.io/idlib-history/source-td397-bedbile-734-facsimile.html
+https://dr1abooda-svg.github.io/idlib-history/source-td1040-933-sarmin-folio-range.html
 https://dr1abooda-svg.github.io/idlib-history/source-ottoman-place-index-bekfalun-cebel-sumak.html
 https://dr1abooda-svg.github.io/idlib-history/source-memory-idlib-city-electoral-list-bakfalun-2014.html
 https://dr1abooda-svg.github.io/idlib-history/source-memory-idlib-electoral-proposed-maarra-pharmacist-2014.html
@@ -1584,6 +1589,13 @@ https://dr1abooda-svg.github.io/idlib-history/source-syrianoor-naasan-hazaa-al-q
 https://dr1abooda-svg.github.io/idlib-history/source-memory-rajab-nayef-al-damour-kafr-nabl-march2012.html
 https://dr1abooda-svg.github.io/idlib-history/source-naman-local-digest-kafr-nabl-rajab-damour-march19.html
 https://dr1abooda-svg.github.io/idlib-history/source-archaeometry-2025-qminas-neolithic-harvesting.html
+https://dr1abooda-svg.github.io/idlib-history/source-islamsyria-adib-ahdali-autobiography.html
+https://dr1abooda-svg.github.io/idlib-history/source-zirikli-adib-ahdali-volume6-page28.html
+https://dr1abooda-svg.github.io/idlib-history/source-mustansiriyah-ahdali-book-homs-1359.html
+https://dr1abooda-svg.github.io/idlib-history/source-qnl-ahdali-book-00052067.html
+https://dr1abooda-svg.github.io/idlib-history/source-abdallah-jamil-latta-bara-schools-2026.html
+https://dr1abooda-svg.github.io/idlib-history/source-latta-bara-school-family-notice-april-2026.html
+https://dr1abooda-svg.github.io/idlib-history/source-awu-dima-dawoudi-makhateer-review-november-2025.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-ayyashi.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-kiyali.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-martini.html
@@ -1716,5 +1728,7 @@ https://dr1abooda-svg.github.io/idlib-history/family-al-bakhshi-bakfalun-aleppo.
 https://dr1abooda-svg.github.io/idlib-history/family-al-qaddur-qminas.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-damour-kafr-nabl.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-khallouf-maarra-pharmacy.html
+https://dr1abooda-svg.github.io/idlib-history/family-bayt-izzi-al-ahdali-old-shughr.html
+https://dr1abooda-svg.github.io/idlib-history/family-al-latta-al-bara.html
 https://dr1abooda-svg.github.io/idlib-history/family-research-al-hazaa.html
 https://dr1abooda-svg.github.io/idlib-history/family-research-al-ismail.html
