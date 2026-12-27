@@ -58,59 +58,101 @@ function store(key, value, session = false) {
 const searchKey = 'idlib.search-return.v1';
 const atlasKey = 'idlib.atlas-return.v2';
 const savedKey = 'idlib.saved.v1';
+const searchBatchSize = 30;
+
+function searchResult(row, label) {
+  const article = document.createElement('article');
+  article.className = 'entry search-result';
+  article.dataset.result = '';
+  article.dataset.kind = row.kind;
+  article.dataset.period = row.period ?? '';
+  article.dataset.axis = row.axis ?? '';
+  article.dataset.place = (row.places ?? []).join(' ');
+  article.dataset.trade = (row.trade ?? []).join(' ');
+  const meta = document.createElement('p');
+  meta.className = 'meta';
+  meta.textContent = row.typeLabel;
+  const match = document.createElement('span');
+  match.dataset.match = '';
+  match.textContent = label ? ' · '+label : '';
+  meta.append(match);
+  const heading = document.createElement('h2');
+  const link = document.createElement('a');
+  link.setAttribute('href',row.href);
+  link.textContent = row.title;
+  heading.append(link);
+  const summary = document.createElement('p');
+  summary.textContent = row.summary;
+  article.append(meta,heading,summary);
+  return article;
+}
 
 function enableSearch() {
   const form = one('[data-search]');
   if (!form) return;
   const container = one('[data-results]');
   const status = one('[data-search-count]');
-  const rows = all('[data-result]',container).map((element, position) => ({
-    element, position, title:normalize(element.dataset.title), variants:normalize(element.dataset.variants),
-    explicit:normalize(element.dataset.explicit), context:normalize(element.dataset.context),
+  const more = one('[data-more-results]');
+  const rows = JSON.parse(one('#search-data').textContent).map((row, position) => ({
+    row, position, title:normalize(row.title), variants:normalize(row.variants),
+    explicit:normalize([row.explicit,row.summary].filter(Boolean).join(' ')), context:normalize(row.context),
   }));
+  let accepted = [];
+  let shown = 0;
 
-  function update() {
+  function appendResults(limit) {
+    const start = shown;
+    shown = Math.min(limit,accepted.length);
+    const nodes = accepted.slice(start,shown).map(({row,label})=>searchResult(row,label));
+    container.append(...nodes);
+    more.hidden = shown===accepted.length;
+    status.textContent = accepted.length
+      ? 'عرض '+number(shown)+' من '+number(accepted.length)+' من موادّ الأرشيف'
+      : 'لم نجد مادّة بهذه الصيغة. جرّب اسمًا أقصر أو امسح المرشّحات.';
+    return nodes[0];
+  }
+
+  function update(limit = searchBatchSize) {
     const data = formParams(form);
     setUrl(data);
     const q = normalize(data.get('q'));
     const words = q.split(' ').filter(Boolean);
     const exact = data.has('exact');
     const matches = (value) => exact ? (' '+value+' ').includes(' '+q+' ') : words.every(word=>value.includes(word));
-    const accepted = [];
-    for (const row of rows) {
-      const {element, title, variants, explicit, context} = row;
-      const {kind,period,axis,place,trade} = element.dataset;
+    accepted = [];
+    for (const {row,position,title,variants,explicit,context} of rows) {
+      const {kind,period,axis,places = [],trade = []} = row;
       const passes = [['kind',kind],['period',period],['axis',axis]]
         .every(([key,value]) => !data.has(key) || data.get(key) === value);
-      const matchesPlace = !data.has('place') || place.split(' ').includes(data.get('place'));
-      const matchesTrade = !data.has('trade') || trade.split(' ').includes(data.get('trade'));
+      const matchesPlace = !data.has('place') || places.includes(data.get('place'));
+      const matchesTrade = !data.has('trade') || trade.includes(data.get('trade'));
+      if (!passes || !matchesPlace || !matchesTrade) continue;
       const found = [
-        [title, 'في العنوان', 5], [variants, 'في صيغ الاسم المفهرسة', 3],
-        [explicit, 'في المتن أو وصف الشاهد', 4], [context, 'بصلة مع الموضع', 1],
-      ].filter(([value]) => q && matches(value)).sort((a,b)=>b[2]-a[2])[0];
-      element.hidden = !passes || !matchesPlace || !matchesTrade || (q && !found);
-      if (!element.hidden) {
-        const label = found?.[1] ?? '';
-        one('[data-match]',element).textContent = label ? ' · '+label : '';
-        accepted.push({row, rank: title === q ? 6 : found?.[2] ?? 0});
-      }
+        [title, 'في العنوان', 5], [explicit, 'في المتن أو وصف الشاهد', 4],
+        [variants, 'في صيغ الاسم المفهرسة', 3], [context, 'بصلة مع الموضع', 1],
+      ].find(([value])=>q && matches(value));
+      if (q && !found) continue;
+      accepted.push({row,position,label:found?.[1],rank:title===q ? 6 : found?.[2] ?? 0});
     }
-    accepted.sort((a,b)=>b.rank-a.rank || a.row.position-b.row.position)
-      .forEach(({row})=>container.append(row.element));
-    status.textContent = accepted.length ? number(accepted.length)+' من موادّ الأرشيف' : 'لم نجد مادّة بهذه الصيغة. جرّب اسمًا أقصر أو امسح المرشّحات.';
+    accepted.sort((a,b)=>b.rank-a.rank || a.position-b.position);
+    container.replaceChildren();
+    shown = 0;
+    appendResults(limit);
   }
 
   form.addEventListener('submit', (event)=>{ event.preventDefault(); update(); });
   form.addEventListener('change', (event)=>{ if(event.target.name!=='q') update(); });
   one('[data-clear]',form).addEventListener('click',()=>{ form.reset(); update(); form.q.focus(); });
+  more.addEventListener('click',()=>appendResults(shown+searchBatchSize)?.querySelector('a').focus());
   container.addEventListener('click',(event)=>{
-    if (event.target.closest('a')) store(searchKey,{path:'search.html'+location.search,scroll:scrollY},true);
+    if (event.target.closest('a')) store(searchKey,{path:'search.html'+location.search,scroll:scrollY,shown},true);
   });
   syncForm(form);
-  update();
-
   const previous = stored(searchKey, null, true);
-  if (previous?.path === 'search.html'+location.search && previous.scroll > 0) {
+  const state = formParams(form).toString();
+  const returning = previous?.path === 'search.html'+(state ? '?'+state : '');
+  update(returning && Number.isSafeInteger(previous.shown) ? Math.max(searchBatchSize,previous.shown) : searchBatchSize);
+  if (returning && previous.scroll > 0) {
     requestAnimationFrame(()=>scrollTo(0,previous.scroll));
   }
 }
