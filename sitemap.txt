@@ -640,6 +640,11 @@ https://dr1abooda-svg.github.io/idlib-history/study-wael-biyoush-january-2012-an
 https://dr1abooda-svg.github.io/idlib-history/study-abu-al-huda-sayyadi-khan-shaykhun-and-jisr.html
 https://dr1abooda-svg.github.io/idlib-history/study-abu-al-huda-al-tibyan-and-biographical-sources.html
 https://dr1abooda-svg.github.io/idlib-history/study-teftnaz-zaydan-two-january-2012-name-fields.html
+https://dr1abooda-svg.github.io/idlib-history/study-telmens-ismail-staff-lists-names-and-council-records.html
+https://dr1abooda-svg.github.io/idlib-history/study-sfohen-ismail-ordered-name-records-2012-2026.html
+https://dr1abooda-svg.github.io/idlib-history/study-hish-ismail-separate-name-and-service-records.html
+https://dr1abooda-svg.github.io/idlib-history/study-yaqubiya-armenian-school-1929-and-1958-1959-count.html
+https://dr1abooda-svg.github.io/idlib-history/study-yacoubieh-in-armenian-diocese-and-2003-church-list.html
 https://dr1abooda-svg.github.io/idlib-history/source-geonames-idlib-centres.html
 https://dr1abooda-svg.github.io/idlib-history/source-osm-idlib-great-mosque-plan.html
 https://dr1abooda-svg.github.io/idlib-history/source-burckhardt.html
@@ -1547,6 +1552,12 @@ https://dr1abooda-svg.github.io/idlib-history/source-albabtain-abu-al-huda-al-ti
 https://dr1abooda-svg.github.io/idlib-history/source-abu-manneh-al-sayyadi-translated-study.html
 https://dr1abooda-svg.github.io/idlib-history/source-cdf-teftnaz-zaydan-january-2012.html
 https://dr1abooda-svg.github.io/idlib-history/source-rawanka-teftnaz-zaydan-january-2012.html
+https://dr1abooda-svg.github.io/idlib-history/source-digdoc-aleppo-chamber-1923-annual-catalogue.html
+https://dr1abooda-svg.github.io/idlib-history/source-digdoc-aleppo-chamber-1934-1935-annual-catalogue.html
+https://dr1abooda-svg.github.io/idlib-history/source-khabar-armani-yaqubiya-school-1929.html
+https://dr1abooda-svg.github.io/idlib-history/source-migliorino-yaqubiya-schools-table-3-10.html
+https://dr1abooda-svg.github.io/idlib-history/source-cilicia-armenian-diocese-of-aleppo-yacoubieh.html
+https://dr1abooda-svg.github.io/idlib-history/source-migliorino-yaqubiya-churches-table-5-6.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-ayyashi.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-kiyali.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-martini.html
@@ -1671,5 +1682,9 @@ https://dr1abooda-svg.github.io/idlib-history/family-al-tahazada-idlib-aleppo.ht
 https://dr1abooda-svg.github.io/idlib-history/family-al-ismail-al-ghadfah.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-sayyadi-abu-al-huda-khan-shaykhun.html
 https://dr1abooda-svg.github.io/idlib-history/family-al-zaydan-teftnaz.html
+https://dr1abooda-svg.github.io/idlib-history/family-al-ismail-telmens.html
+https://dr1abooda-svg.github.io/idlib-history/family-al-ismail-sfohen.html
+https://dr1abooda-svg.github.io/idlib-history/family-al-ismail-hish.html
+https://dr1abooda-svg.github.io/idlib-history/family-bayt-tanus-yaqubiya.html
 https://dr1abooda-svg.github.io/idlib-history/family-research-al-hazaa.html
 https://dr1abooda-svg.github.io/idlib-history/family-research-al-ismail.html
